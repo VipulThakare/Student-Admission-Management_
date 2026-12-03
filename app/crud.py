@@ -62,7 +62,6 @@ def create_student(db: Session, payload: StudentCreate) -> Student:
         db.commit()
     except IntegrityError as exc:
         db.rollback()
-        # Handle race conditions where a concurrent request inserted the same email.
         if get_student_by_email(db, payload.email) is not None:
             raise DuplicateEmailError(payload.email) from exc
         raise

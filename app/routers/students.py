@@ -1,5 +1,3 @@
-"""REST API route definitions for student admission management."""
-
 from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
 
@@ -26,7 +24,6 @@ def create_student(
     payload: StudentCreate,
     db: Session = Depends(get_db),
 ) -> StudentResponse:
-    """Validate input fields, enforce unique email, and persist a new student."""
     student = crud.create_student(db, payload)
     return StudentResponse.model_validate(student)
 
@@ -53,12 +50,10 @@ def list_students(
     ),
     db: Session = Depends(get_db),
 ) -> list[StudentResponse]:
-    """Return admitted students with optional year filtering and pagination."""
     students = crud.list_students(db, year=year, skip=skip, limit=limit)
     return [StudentResponse.model_validate(student) for student in students]
 
 
-# Registered above /{student_id} so '/students/statistics' is not parsed as an integer ID.
 @router.get(
     "/statistics",
     response_model=StudentStatisticsResponse,
@@ -68,7 +63,6 @@ def list_students(
 def get_student_statistics(
     db: Session = Depends(get_db),
 ) -> StudentStatisticsResponse:
-    """Return total admissions, per-year breakdown (1-4), and derived metrics."""
     stats = crud.get_student_statistics(db)
     return StudentStatisticsResponse.model_validate(stats)
 
@@ -83,7 +77,6 @@ def get_student(
     student_id: int,
     db: Session = Depends(get_db),
 ) -> StudentResponse:
-    """Fetch a single student record by ID or return 404 if missing."""
     student = crud.get_student_or_raise(db, student_id)
     return StudentResponse.model_validate(student)
 
@@ -99,7 +92,6 @@ def update_student(
     payload: StudentUpdate,
     db: Session = Depends(get_db),
 ) -> StudentResponse:
-    """Replace an existing student's fields while enforcing validation and uniqueness."""
     student = crud.update_student(db, student_id, payload)
     return StudentResponse.model_validate(student)
 
@@ -114,7 +106,6 @@ def delete_student(
     student_id: int,
     db: Session = Depends(get_db),
 ) -> DeleteStudentResponse:
-    """Delete a student by ID and return a confirmation payload."""
     deleted_id = crud.delete_student(db, student_id)
     return DeleteStudentResponse(
         message="Student deleted successfully.",
