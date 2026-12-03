@@ -26,8 +26,8 @@ REST API for managing student admissions built with FastAPI, Pydantic, SQLAlchem
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/VipulThakare/student-admission-api.git
-cd student-admission-api
+git clone https://github.com/VipulThakare/Student-Admission-Management_.git
+cd Student-Admission-Management_
 ```
 
 ### 2. Create and activate virtual environment
